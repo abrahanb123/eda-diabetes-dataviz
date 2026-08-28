@@ -1,0 +1,7 @@
+book_filename: "eda_diabetes_book"
+output_dir: "docs"
+rmd_files: ["index.Rmd", "01-inspeccion.Rmd", "02-univariado.Rmd", "03-bivariado.Rmd", "04-conclusiones.Rmd"]
+delete_merged_file: true
+language:
+  ui:
+    chapter_name: "Capítulo "

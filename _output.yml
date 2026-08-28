@@ -1,0 +1,15 @@
+bookdown::gitbook:
+  css: "style.css"
+  config:
+    sharing:
+      github: yes
+      facebook: no
+      twitter: no
+    fontsettings:
+      theme: white
+      family: sans
+      size: 2
+    edit: null
+    download: ["pdf", "epub"]
+bookdown::pdf_book:
+  latex_engine: xelatex

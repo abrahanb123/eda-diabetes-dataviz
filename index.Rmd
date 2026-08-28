@@ -1,0 +1,44 @@
+---
+title: "Análisis Exploratorio de Datos: Indicadores de Salud y Diabetes"
+author: "Proyecto de Visualización de Datos"
+date: "`r Sys.Date()`"
+site: bookdown::bookdown_site
+output: bookdown::gitbook
+documentclass: book
+github-repo: "tu-usuario/eda-diabetes-dataviz"
+description: "Análisis Exploratorio de Datos y Visualización enfocada en indicadores de salud y diabetes (BRFSS 2015)."
+---
+
+# Introducción y Propósito
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.align = 'center', fig.width = 9, fig.height = 5)
+```
+
+El presente documento desarrolla un **Análisis Exploratorio de Datos (EDA)** estructurado como libro digital utilizando `bookdown` en R. El enfoque principal está centrado en la **Visualización de Datos** para comunicar de manera efectiva los hallazgos clínicos, biométricos y sociodemográficos asociados a la diabetes, utilizando el conjunto de datos `diabetes_binary_5050split_health_indicators_BRFSS2015`.
+
+```{r librerias_carga, message=FALSE, warning=FALSE}
+library(tidyverse)
+library(kableExtra)
+library(gridExtra)
+
+# Carga de datos (usamos 'datos' para evitar conflictos con la función base df() de R)
+datos <- read_csv("C:/Users/abrah/Downloads/book_diabetes (2)/diabetes.csv")
+
+# Renombramiento y codificación de variables para interpretación en contexto
+datos <- datos %>%
+  rename(
+    Diabetes = Diabetes_binary, PA_alta = HighBP, col_alto = HighChol,
+    CheckCol = CholCheck, IMC = BMI, Fumador = Smoker, derrame = Stroke,
+    EnfCardi = HeartDiseaseorAttack, ActFisi = PhysActivity, fruta = Fruits,
+    vegetales = Veggies, Alcohlico = HvyAlcoholConsump, eps = AnyHealthcare,
+    AfordabilidadMedica = NoDocbcCost, SaludG = GenHlth, SaludM = MentHlth,
+    SaludF = PhysHlth, DificultadCaminar = DiffWalk, Genero = Sex,
+    Edad = Age, Educacion = Education, Ingresos = Income
+  ) %>%
+  distinct()
+
+# Factores para visualización
+datos$Diabetes_Label <- factor(datos$Diabetes, levels = c(0, 1), labels = c("Sin diabetes", "Con diabetes"))
+datos$Genero_Label <- factor(datos$Genero, levels = c(0, 1), labels = c("Mujer", "Hombre"))
+```

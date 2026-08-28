@@ -1,0 +1,8 @@
+# Conclusiones del EDA
+
+A partir de la exploración exhaustiva de los datos, se extraen las siguientes conclusiones específicas para el conjunto de salud BRFSS 2015:
+
+1.  **Perfil Biométrico:** La obesidad y el sobrepeso (medidos por el IMC) son el principal diferenciador continuo entre la población sana y la diabética. El promedio de IMC > 31 en diabéticos subraya la adiposidad como rasgo central.
+2.  **Carga de Enfermedad Cardiovascular:** La diabetes en este conjunto de datos no se presenta de forma aislada. La coexistencia clínica con hipertensión arterial (>75%) y colesterol alto (>67%) es la norma, no la excepción. Adicionalmente, el riesgo materializado de enfermedades cardíacas se triplica.
+3.  **Deterioro de la Calidad de Vida:** La métrica de `SaludF` confirma que la patología impacta severamente la funcionalidad diaria, duplicando la cantidad de días de incapacidad física percibida respecto a los pacientes sanos.
+4.  **Determinantes Sociales:** Variables ordinales como el nivel educativo demuestran que la diabetes en esta muestra tiene una mayor penetración en segmentos poblacionales con menor escolaridad, sugiriendo que las intervenciones de salud pública deben considerar el estrato socioeconómico y educativo.

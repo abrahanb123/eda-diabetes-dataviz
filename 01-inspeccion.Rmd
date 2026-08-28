@@ -1,0 +1,69 @@
+# Inspección Inicial de los Datos
+
+Antes de proceder con el análisis gráfico y estadístico, se realiza una auditoría estructural del conjunto de datos para verificar su integridad, comprender los tipos de variables y confirmar la presencia o ausencia de valores faltantes.
+
+## Primeras y últimas observaciones (`head` y `tail`)
+La visualización de los extremos del conjunto de datos permite confirmar que la importación fue exitosa y observar la estructura de codificación inicial de las variables.
+
+```{r, include=FALSE}
+library(tidyverse)
+library(kableExtra)
+library(gridExtra)
+
+# Carga de datos (usamos 'datos' para evitar conflictos con la función base df() de R)
+datos <- read_csv("C:/Users/abrah/Downloads/book_diabetes (2)/diabetes.csv")
+# Renombramiento y codificación de variables para interpretación en contexto
+datos <- datos %>%
+  rename(
+    Diabetes = Diabetes_binary, PA_alta = HighBP, col_alto = HighChol,
+    CheckCol = CholCheck, IMC = BMI, Fumador = Smoker, derrame = Stroke,
+    EnfCardi = HeartDiseaseorAttack, ActFisi = PhysActivity, fruta = Fruits,
+    vegetales = Veggies, Alcohlico = HvyAlcoholConsump, eps = AnyHealthcare,
+    AfordabilidadMedica = NoDocbcCost, SaludG = GenHlth, SaludM = MentHlth,
+    SaludF = PhysHlth, DificultadCaminar = DiffWalk, Genero = Sex,
+    Edad = Age, Educacion = Education, Ingresos = Income
+  ) %>%
+  distinct()
+
+# Factores para visualización
+datos$Diabetes_Label <- factor(datos$Diabetes, levels = c(0, 1), labels = c("Sin diabetes", "Con diabetes"))
+datos$Genero_Label <- factor(datos$Genero, levels = c(0, 1), labels = c("Mujer", "Hombre"))
+```
+
+
+
+```{r exploracion_head_tail}
+# Vistazo a los primeros 5 registros (filas 1 a 5, columnas 1 a 10)
+datos[1:5, 1:10] %>% 
+  kbl(caption = "Primeras 5 filas (Muestra de 10 variables)") %>% 
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"))
+
+# Vistazo a los últimos 5 registros
+tail(datos, 5)[, 1:10] %>% 
+  kbl(caption = "Últimas 5 filas (Muestra de 10 variables)") %>% 
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"))
+```
+
+**Interpretación:** La previsualización revela que la mayoría de las variables clínicas, incluyendo el diagnóstico objetivo (`Diabetes`), la hipertensión (`PA_alta`) y la hipercolesterolemia (`col_alto`), están codificadas de forma binaria (0 y 1). Esto indica que representan la ausencia o presencia de la condición respectiva.
+
+## Estructura interna (`glimpse`)
+Esta función transpone el dataframe para revisar de forma compacta el tipo de dato técnico asignado a cada una de las columnas.
+
+```{r exploracion_glimpse}
+glimpse(datos)
+```
+
+**Interpretación:** Las 22 variables originales han sido leídas por el sistema como numéricas de doble precisión (`dbl`). No obstante, bajo el contexto clínico de este estudio, la gran mayoría representan factores cualitativos (ej. antecedente de derrame cerebral) o niveles ordinales (ej. categorías de edad de 1 a 13). Solo variables específicas como el `IMC`, `SaludM` y `SaludF` (días al mes) tienen un trato estrictamente continuo o discreto de conteo.
+
+## Resumen estadístico y detección de valores nulos (`summary` y `is.na`)
+Se evalúan las medidas de tendencia central y los rangos (mínimos y máximos) para detectar anomalías preliminares, asegurando además la completitud de los registros médicos.
+
+```{r exploracion_summary_na}
+# Resumen de variables numéricas clave
+datos %>% select(IMC, SaludF, SaludM, Edad, Ingresos) %>% summary()
+
+# Verificación de datos faltantes (suma de NAs por columna)
+colSums(is.na(datos)) %>% head(10)
+```
+
+**Interpretación:** El resumen estadístico reporta rangos lógicos para la naturaleza de la encuesta de salud. Destaca el comportamiento del Índice de Masa Corporal (`IMC`), que varía desde un valor mínimo de 12 hasta un máximo extremo de 98, lo que advierte desde esta etapa temprana sobre la presencia de valores atípicos (pacientes con obesidad mórdida severa) que influirán en la distribución. Por otro lado, la evaluación de nulos arroja valores de cero en todas las columnas evaluadas, garantizando que el conjunto de datos está completo y no requerirá de técnicas de imputación.

@@ -1,0 +1,113 @@
+```{r, include=FALSE}
+library(tidyverse)
+library(kableExtra)
+library(gridExtra)
+
+# Carga de datos (usamos 'datos' para evitar conflictos con la función base df() de R)
+datos <- read_csv("C:/Users/abrah/Downloads/book_diabetes (2)/diabetes.csv")
+# Renombramiento y codificación de variables para interpretación en contexto
+datos <- datos %>%
+  rename(
+    Diabetes = Diabetes_binary, PA_alta = HighBP, col_alto = HighChol,
+    CheckCol = CholCheck, IMC = BMI, Fumador = Smoker, derrame = Stroke,
+    EnfCardi = HeartDiseaseorAttack, ActFisi = PhysActivity, fruta = Fruits,
+    vegetales = Veggies, Alcohlico = HvyAlcoholConsump, eps = AnyHealthcare,
+    AfordabilidadMedica = NoDocbcCost, SaludG = GenHlth, SaludM = MentHlth,
+    SaludF = PhysHlth, DificultadCaminar = DiffWalk, Genero = Sex,
+    Edad = Age, Educacion = Education, Ingresos = Income
+  ) %>%
+  distinct()
+
+# Factores para visualización
+datos$Diabetes_Label <- factor(datos$Diabetes, levels = c(0, 1), labels = c("Sin diabetes", "Con diabetes"))
+datos$Genero_Label <- factor(datos$Genero, levels = c(0, 1), labels = c("Mujer", "Hombre"))
+```
+
+
+
+# Análisis Bivariado
+
+En esta fase se segmenta la población entre pacientes "Sin diabetes" y "Con diabetes" para identificar las variaciones y el peso de los factores de riesgo sobre la enfermedad.
+
+## Relación con Variables Numéricas
+
+```{r bi_num_graficos}
+p_imc <- ggplot(datos, aes(x = Diabetes_Label, y = IMC, fill = Diabetes_Label)) +
+  geom_boxplot(alpha = 0.7, outlier.alpha = 0.2) +
+  stat_summary(fun = mean, geom = "point", shape = 21, size = 3, fill = "red") +
+  scale_fill_manual(values = c("#2ECC71", "#E74C3C")) +
+  labs(title = "IMC por Diagnóstico") + theme_minimal() + theme(legend.position = "none")
+
+p_sf <- ggplot(datos, aes(x = Diabetes_Label, y = SaludF, fill = Diabetes_Label)) +
+  geom_boxplot(alpha = 0.7, outlier.alpha = 0.2) +
+  stat_summary(fun = mean, geom = "point", shape = 21, size = 3, fill = "red") +
+  scale_fill_manual(values = c("#2ECC71", "#E74C3C")) +
+  labs(title = "Días de Mala Salud Física") + theme_minimal() + theme(legend.position = "none")
+
+grid.arrange(p_imc, p_sf, ncol = 2)
+```
+
+```{r bi_num_tabla}
+datos %>%
+  group_by(Diabetes_Label) %>%
+  summarise(
+    Mediana_IMC = median(IMC), Media_IMC = round(mean(IMC), 2),
+    Mediana_SaludF = median(SaludF), Media_SaludF = round(mean(SaludF), 2),
+    Mediana_SaludM = median(SaludM), Media_SaludM = round(mean(SaludM), 2)
+  ) %>%
+  kbl(caption = "Comparativa Numérica según Estado de Diabetes") %>%
+  kable_styling(bootstrap_options = c("striped", "hover"))
+```
+
+**Interpretación Bivariada (Numéricas vs Diabetes):**
+*   **IMC:** Existe un salto clínicamente relevante en la distribución del IMC. Los pacientes con diabetes presentan una media de 31.96 (categoría de Obesidad Tipo I), frente a una media de 27.88 (Sobrepeso) en el grupo sano. La adiposidad se confirma como un factor fuertemente correlacionado con la patología.
+*   **Salud Física:** La morbilidad asociada a la diabetes queda en evidencia al observar los días de mala salud física. Mientras la población sana promedia 3.8 días, los pacientes diabéticos promedian 8 días al mes, con el tercer cuartil y valores atípicos expandiéndose hacia la cronicidad (30 días).
+
+## Relación con Comorbilidades y Estilo de Vida
+
+```{r bi_cat_comorbilidades}
+comorb <- datos %>%
+  select(Diabetes_Label, PA_alta, col_alto, EnfCardi) %>%
+  pivot_longer(cols = c(PA_alta, col_alto, EnfCardi), names_to = "Condicion", values_to = "Valor") %>%
+  mutate(Valor = ifelse(Valor == 1, "Padece", "No Padece")) %>%
+  count(Diabetes_Label, Condicion, Valor) %>%
+  group_by(Diabetes_Label, Condicion) %>%
+  mutate(Porcentaje = n / sum(n) * 100) %>%
+  filter(Valor == "Padece")
+
+ggplot(comorb, aes(x = Condicion, y = Porcentaje, fill = Diabetes_Label)) +
+  geom_bar(stat = "identity", position = position_dodge(), color = "black", alpha = 0.8) +
+  geom_text(aes(label = sprintf("%.1f%%", Porcentaje)), position = position_dodge(width = 0.9), vjust = -0.5) +
+  scale_fill_manual(values = c("#2ECC71", "#E74C3C")) +
+  labs(title = "Prevalencia de Comorbilidades en Pacientes Sanos vs Diabéticos", 
+       y = "Porcentaje de Pacientes", fill = "Diagnóstico") +
+  theme_minimal()
+```
+
+**Interpretación Bivariada (Comorbilidades):**
+La interdependencia metabólica y cardiovascular es absoluta en el dataset.
+*   **Hipertensión (PA_alta):** Afecta al 75.2% de los pacientes diabéticos, en contraste con el 38.4% de los no diabéticos.
+*   **Hipercolesterolemia (col_alto):** El 67% de la población diabética presenta colesterol alto, frente al 38.9% del grupo de control.
+*   **Enfermedad Cardíaca (EnfCardi):** La incidencia de infartos o afecciones coronarias se triplica en el grupo diabético (22.4% frente a 7.5%).
+
+## Relación con Factores Sociodemográficos
+
+```{r bi_cat_socio}
+socio <- datos %>%
+  group_by(Diabetes_Label, Educacion) %>%
+  summarise(n = n(), .groups = 'drop') %>%
+  group_by(Diabetes_Label) %>%
+  mutate(Porcentaje = n / sum(n) * 100)
+
+ggplot(socio, aes(x = factor(Educacion), y = Porcentaje, color = Diabetes_Label, group = Diabetes_Label)) +
+  geom_line(size = 1.2) +
+  geom_point(size = 3) +
+  scale_color_manual(values = c("#2ECC71", "#E74C3C")) +
+  labs(title = "Distribución del Nivel Educativo según Diagnóstico",
+       x = "Nivel Educativo (1 = Sin educación, 6 = Universidad)", 
+       y = "Porcentaje de la Población") +
+  theme_minimal()
+```
+
+**Interpretación Bivariada (Sociodemográfica):**
+El gráfico de líneas revela una discrepancia estructural en la composición sociodemográfica de ambos grupos. En los niveles educativos más bajos (1 al 4), la curva de los pacientes con diabetes se sitúa por encima de la de los pacientes sanos. Sin embargo, en los niveles educativos superiores (5 y 6), la tendencia se invierte abruptamente. El 42.5% de los pacientes sin diabetes tiene título universitario (Nivel 6), frente a solo un 24.3% de los pacientes diabéticos.

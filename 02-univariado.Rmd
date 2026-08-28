@@ -1,0 +1,93 @@
+```{r, include=FALSE}
+library(tidyverse)
+library(kableExtra)
+library(gridExtra)
+library(ggplot2)
+
+# Carga de datos (usamos 'datos' para evitar conflictos con la función base df() de R)
+datos <- read_csv("C:/Users/abrah/Downloads/book_diabetes (2)/diabetes.csv")
+# Renombramiento y codificación de variables para interpretación en contexto
+datos <- datos %>%
+  rename(
+    Diabetes = Diabetes_binary, PA_alta = HighBP, col_alto = HighChol,
+    CheckCol = CholCheck, IMC = BMI, Fumador = Smoker, derrame = Stroke,
+    EnfCardi = HeartDiseaseorAttack, ActFisi = PhysActivity, fruta = Fruits,
+    vegetales = Veggies, Alcohlico = HvyAlcoholConsump, eps = AnyHealthcare,
+    AfordabilidadMedica = NoDocbcCost, SaludG = GenHlth, SaludM = MentHlth,
+    SaludF = PhysHlth, DificultadCaminar = DiffWalk, Genero = Sex,
+    Edad = Age, Educacion = Education, Ingresos = Income
+  ) %>%
+  distinct()
+
+# Factores para visualización
+datos$Diabetes_Label <- factor(datos$Diabetes, levels = c(0, 1), labels = c("Sin diabetes", "Con diabetes"))
+datos$Genero_Label <- factor(datos$Genero, levels = c(0, 1), labels = c("Mujer", "Hombre"))
+```
+
+
+# Análisis Univariado
+
+En esta fase se evalúa el comportamiento individual de las variables numéricas y categóricas para establecer una línea base de la población de estudio (tanto pacientes sanos como diabéticos).
+
+## Variables Numéricas: Distribución y Tendencia Central
+
+Se analizan el Índice de Masa Corporal (IMC) y los días reportados con mala salud física y mental.
+
+```{r uni_num_graficos, message=FALSE,warning=FALSE}
+# Histogramas y curvas de densidad
+p1 <- ggplot(datos, aes(x = IMC)) +
+  geom_histogram(aes(y = ..density..), bins = 30, fill = "#4C72B0", color = "black", alpha = 0.7) +
+  geom_density(color = "darkred", size = 1) +
+  labs(title = "Distribución del IMC", x = "IMC", y = "Densidad") +
+  theme_minimal()
+
+p2 <- ggplot(datos, aes(x = SaludF)) +
+  geom_histogram(bins = 30, fill = "#55A868", color = "black", alpha = 0.7) +
+  labs(title = "Días de Mala Salud Física", x = "Días", y = "Frecuencia") +
+  theme_minimal()
+
+p3 <- ggplot(datos, aes(x = SaludM)) +
+  geom_histogram(bins = 30, fill = "#C44E52", color = "black", alpha = 0.7) +
+  labs(title = "Días de Mala Salud Mental", x = "Días", y = "Frecuencia") +
+  theme_minimal()
+
+grid.arrange(p1, p2, p3, ncol = 3)
+```
+
+```{r uni_num_tabla}
+# Resumen estadístico
+datos %>%
+  select(IMC, SaludF, SaludM) %>%
+  summary() %>%
+  kbl(caption = "Estadísticos Descriptivos: Variables Numéricas") %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"))
+```
+
+**Interpretación Univariada (Numéricas):**
+*   **IMC:** La distribución presenta un fuerte sesgo positivo (asimetría a la derecha). La mediana se ubica en 28 (sobrepeso), con una cola extendida que evidencia la presencia de obesidad severa y mórdida en la muestra (valores máximos cercanos a 98).
+*   **Salud Física y Mental:** Ambas variables exhiben una distribución altamente concentrada en el valor cero. La inmensa mayoría de la población general reporta cero días de afecciones físicas o mentales en el último mes; sin embargo, existen subgrupos que reportan cronicidad (30 días).
+
+## Variables Categóricas: Comorbilidades y Estilo de Vida
+
+```{r uni_cat_graficos}
+# Cálculo de frecuencias para factores de riesgo
+riesgos <- datos %>%
+  select(PA_alta, col_alto, EnfCardi, Fumador) %>%
+  pivot_longer(cols = everything(), names_to = "Riesgo", values_to = "Presencia") %>%
+  mutate(Presencia = factor(Presencia, levels = c(0, 1), labels = c("No", "Sí"))) %>%
+  count(Riesgo, Presencia) %>%
+  group_by(Riesgo) %>%
+  mutate(Porcentaje = n / sum(n) * 100)
+
+ggplot(riesgos, aes(x = Presencia, y = Porcentaje, fill = Presencia)) +
+  geom_bar(stat = "identity", color = "black", alpha = 0.8) +
+  geom_text(aes(label = sprintf("%.1f%%", Porcentaje)), vjust = -0.5, size = 4) +
+  facet_wrap(~Riesgo, scales = "free_y") +
+  scale_fill_manual(values = c("#4C72B0", "#DD8452")) +
+  labs(title = "Prevalencia de Comorbilidades y Tabaquismo en la Muestra General", y = "Porcentaje") +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+**Interpretación Univariada (Categóricas):**
+A nivel general (sin discriminar por diagnóstico de diabetes), la muestra evidencia altos índices de riesgo cardiovascular: más del 50% de la población general padece de presión arterial alta y colesterol elevado. Asimismo, casi la mitad de los encuestados (48.8%) tiene antecedentes de tabaquismo, lo que representa una línea base de riesgo metabólico y cardiovascular elevada en este conjunto de datos.

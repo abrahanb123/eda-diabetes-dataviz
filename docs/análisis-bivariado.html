@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Capítulo 4 Análisis Bivariado | Análisis Exploratorio de Datos: Indicadores de Salud y Diabetes</title>
+  <meta name="description" content="Análisis Exploratorio de Datos y Visualización enfocada en indicadores de salud y diabetes (BRFSS 2015)." />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Capítulo 4 Análisis Bivariado | Análisis Exploratorio de Datos: Indicadores de Salud y Diabetes" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Análisis Exploratorio de Datos y Visualización enfocada en indicadores de salud y diabetes (BRFSS 2015)." />
+  <meta name="github-repo" content="tu-usuario/eda-diabetes-dataviz" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Capítulo 4 Análisis Bivariado | Análisis Exploratorio de Datos: Indicadores de Salud y Diabetes" />
+  
+  <meta name="twitter:description" content="Análisis Exploratorio de Datos y Visualización enfocada en indicadores de salud y diabetes (BRFSS 2015)." />
+  
+
+<meta name="author" content="Proyecto de Visualización de Datos" />
+
+
+<meta name="date" content="2026-08-28" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="análisis-univariado.html"/>
+<link rel="next" href="conclusiones-del-eda.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<script src="libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
+<link href="libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet" />
+<script src="libs/bsTable-3.3.7/bootstrapTable.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Introducción y Propósito</a></li>
+<li class="chapter" data-level="2" data-path="inspección-inicial-de-los-datos.html"><a href="inspección-inicial-de-los-datos.html"><i class="fa fa-check"></i><b>2</b> Inspección Inicial de los Datos</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="inspección-inicial-de-los-datos.html"><a href="inspección-inicial-de-los-datos.html#primeras-y-%C3%BAltimas-observaciones-head-y-tail"><i class="fa fa-check"></i><b>2.1</b> Primeras y últimas observaciones (<code>head</code> y <code>tail</code>)</a></li>
+<li class="chapter" data-level="2.2" data-path="inspección-inicial-de-los-datos.html"><a href="inspección-inicial-de-los-datos.html#estructura-interna-glimpse"><i class="fa fa-check"></i><b>2.2</b> Estructura interna (<code>glimpse</code>)</a></li>
+<li class="chapter" data-level="2.3" data-path="inspección-inicial-de-los-datos.html"><a href="inspección-inicial-de-los-datos.html#resumen-estad%C3%ADstico-y-detecci%C3%B3n-de-valores-nulos-summary-y-is.na"><i class="fa fa-check"></i><b>2.3</b> Resumen estadístico y detección de valores nulos (<code>summary</code> y <code>is.na</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="análisis-univariado.html"><a href="análisis-univariado.html"><i class="fa fa-check"></i><b>3</b> Análisis Univariado</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="análisis-univariado.html"><a href="análisis-univariado.html#variables-num%C3%A9ricas-distribuci%C3%B3n-y-tendencia-central"><i class="fa fa-check"></i><b>3.1</b> Variables Numéricas: Distribución y Tendencia Central</a></li>
+<li class="chapter" data-level="3.2" data-path="análisis-univariado.html"><a href="análisis-univariado.html#variables-categ%C3%B3ricas-comorbilidades-y-estilo-de-vida"><i class="fa fa-check"></i><b>3.2</b> Variables Categóricas: Comorbilidades y Estilo de Vida</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="análisis-bivariado.html"><a href="análisis-bivariado.html"><i class="fa fa-check"></i><b>4</b> Análisis Bivariado</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="análisis-bivariado.html"><a href="análisis-bivariado.html#relaci%C3%B3n-con-variables-num%C3%A9ricas"><i class="fa fa-check"></i><b>4.1</b> Relación con Variables Numéricas</a></li>
+<li class="chapter" data-level="4.2" data-path="análisis-bivariado.html"><a href="análisis-bivariado.html#relaci%C3%B3n-con-comorbilidades-y-estilo-de-vida"><i class="fa fa-check"></i><b>4.2</b> Relación con Comorbilidades y Estilo de Vida</a></li>
+<li class="chapter" data-level="4.3" data-path="análisis-bivariado.html"><a href="análisis-bivariado.html#relaci%C3%B3n-con-factores-sociodemogr%C3%A1ficos"><i class="fa fa-check"></i><b>4.3</b> Relación con Factores Sociodemográficos</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="conclusiones-del-eda.html"><a href="conclusiones-del-eda.html"><i class="fa fa-check"></i><b>5</b> Conclusiones del EDA</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Análisis Exploratorio de Datos: Indicadores de Salud y Diabetes</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="análisis-bivariado" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">Capítulo 4</span> Análisis Bivariado<a href="análisis-bivariado.html#an%C3%A1lisis-bivariado" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>En esta fase se segmenta la población entre pacientes “Sin diabetes” y “Con diabetes” para identificar las variaciones y el peso de los factores de riesgo sobre la enfermedad.</p>
+<div id="relación-con-variables-numéricas" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Relación con Variables Numéricas<a href="análisis-bivariado.html#relaci%C3%B3n-con-variables-num%C3%A9ricas" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="análisis-bivariado.html#cb1-1" tabindex="-1"></a>p_imc <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(datos, <span class="fu">aes</span>(<span class="at">x =</span> Diabetes_Label, <span class="at">y =</span> IMC, <span class="at">fill =</span> Diabetes_Label)) <span class="sc">+</span></span>
+<span id="cb1-2"><a href="análisis-bivariado.html#cb1-2" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb1-3"><a href="análisis-bivariado.html#cb1-3" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">&quot;point&quot;</span>, <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">fill =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb1-4"><a href="análisis-bivariado.html#cb1-4" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;#2ECC71&quot;</span>, <span class="st">&quot;#E74C3C&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb1-5"><a href="análisis-bivariado.html#cb1-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;IMC por Diagnóstico&quot;</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span>
+<span id="cb1-6"><a href="análisis-bivariado.html#cb1-6" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="análisis-bivariado.html#cb1-7" tabindex="-1"></a>p_sf <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(datos, <span class="fu">aes</span>(<span class="at">x =</span> Diabetes_Label, <span class="at">y =</span> SaludF, <span class="at">fill =</span> Diabetes_Label)) <span class="sc">+</span></span>
+<span id="cb1-8"><a href="análisis-bivariado.html#cb1-8" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb1-9"><a href="análisis-bivariado.html#cb1-9" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">&quot;point&quot;</span>, <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">fill =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb1-10"><a href="análisis-bivariado.html#cb1-10" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;#2ECC71&quot;</span>, <span class="st">&quot;#E74C3C&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb1-11"><a href="análisis-bivariado.html#cb1-11" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Días de Mala Salud Física&quot;</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span>
+<span id="cb1-12"><a href="análisis-bivariado.html#cb1-12" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="análisis-bivariado.html#cb1-13" tabindex="-1"></a><span class="fu">grid.arrange</span>(p_imc, p_sf, <span class="at">ncol =</span> <span class="dv">2</span>)</span></code></pre></div>
+<p><img src="eda_diabetes_book_files/figure-html/bi_num_graficos-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="análisis-bivariado.html#cb2-1" tabindex="-1"></a>datos <span class="sc">%&gt;%</span></span>
+<span id="cb2-2"><a href="análisis-bivariado.html#cb2-2" tabindex="-1"></a>  <span class="fu">group_by</span>(Diabetes_Label) <span class="sc">%&gt;%</span></span>
+<span id="cb2-3"><a href="análisis-bivariado.html#cb2-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb2-4"><a href="análisis-bivariado.html#cb2-4" tabindex="-1"></a>    <span class="at">Mediana_IMC =</span> <span class="fu">median</span>(IMC), <span class="at">Media_IMC =</span> <span class="fu">round</span>(<span class="fu">mean</span>(IMC), <span class="dv">2</span>),</span>
+<span id="cb2-5"><a href="análisis-bivariado.html#cb2-5" tabindex="-1"></a>    <span class="at">Mediana_SaludF =</span> <span class="fu">median</span>(SaludF), <span class="at">Media_SaludF =</span> <span class="fu">round</span>(<span class="fu">mean</span>(SaludF), <span class="dv">2</span>),</span>
+<span id="cb2-6"><a href="análisis-bivariado.html#cb2-6" tabindex="-1"></a>    <span class="at">Mediana_SaludM =</span> <span class="fu">median</span>(SaludM), <span class="at">Media_SaludM =</span> <span class="fu">round</span>(<span class="fu">mean</span>(SaludM), <span class="dv">2</span>)</span>
+<span id="cb2-7"><a href="análisis-bivariado.html#cb2-7" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb2-8"><a href="análisis-bivariado.html#cb2-8" tabindex="-1"></a>  <span class="fu">kbl</span>(<span class="at">caption =</span> <span class="st">&quot;Comparativa Numérica según Estado de Diabetes&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-9"><a href="análisis-bivariado.html#cb2-9" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">&quot;striped&quot;</span>, <span class="st">&quot;hover&quot;</span>))</span></code></pre></div>
+<table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;">
+<caption>
+(#tab:bi_num_tabla)Comparativa Numérica según Estado de Diabetes
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Diabetes_Label
+</th>
+<th style="text-align:right;">
+Mediana_IMC
+</th>
+<th style="text-align:right;">
+Media_IMC
+</th>
+<th style="text-align:right;">
+Mediana_SaludF
+</th>
+<th style="text-align:right;">
+Media_SaludF
+</th>
+<th style="text-align:right;">
+Mediana_SaludM
+</th>
+<th style="text-align:right;">
+Media_SaludM
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Sin diabetes
+</td>
+<td style="text-align:right;">
+27
+</td>
+<td style="text-align:right;">
+27.88
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+3.81
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+3.16
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Con diabetes
+</td>
+<td style="text-align:right;">
+31
+</td>
+<td style="text-align:right;">
+31.96
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+8.01
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+4.49
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretación Bivariada (Numéricas vs Diabetes):</strong>
+* <strong>IMC:</strong> Existe un salto clínicamente relevante en la distribución del IMC. Los pacientes con diabetes presentan una media de 31.96 (categoría de Obesidad Tipo I), frente a una media de 27.88 (Sobrepeso) en el grupo sano. La adiposidad se confirma como un factor fuertemente correlacionado con la patología.
+* <strong>Salud Física:</strong> La morbilidad asociada a la diabetes queda en evidencia al observar los días de mala salud física. Mientras la población sana promedia 3.8 días, los pacientes diabéticos promedian 8 días al mes, con el tercer cuartil y valores atípicos expandiéndose hacia la cronicidad (30 días).</p>
+</div>
+<div id="relación-con-comorbilidades-y-estilo-de-vida" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> Relación con Comorbilidades y Estilo de Vida<a href="análisis-bivariado.html#relaci%C3%B3n-con-comorbilidades-y-estilo-de-vida" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="análisis-bivariado.html#cb3-1" tabindex="-1"></a>comorb <span class="ot">&lt;-</span> datos <span class="sc">%&gt;%</span></span>
+<span id="cb3-2"><a href="análisis-bivariado.html#cb3-2" tabindex="-1"></a>  <span class="fu">select</span>(Diabetes_Label, PA_alta, col_alto, EnfCardi) <span class="sc">%&gt;%</span></span>
+<span id="cb3-3"><a href="análisis-bivariado.html#cb3-3" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(PA_alta, col_alto, EnfCardi), <span class="at">names_to =</span> <span class="st">&quot;Condicion&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;Valor&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb3-4"><a href="análisis-bivariado.html#cb3-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Valor =</span> <span class="fu">ifelse</span>(Valor <span class="sc">==</span> <span class="dv">1</span>, <span class="st">&quot;Padece&quot;</span>, <span class="st">&quot;No Padece&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb3-5"><a href="análisis-bivariado.html#cb3-5" tabindex="-1"></a>  <span class="fu">count</span>(Diabetes_Label, Condicion, Valor) <span class="sc">%&gt;%</span></span>
+<span id="cb3-6"><a href="análisis-bivariado.html#cb3-6" tabindex="-1"></a>  <span class="fu">group_by</span>(Diabetes_Label, Condicion) <span class="sc">%&gt;%</span></span>
+<span id="cb3-7"><a href="análisis-bivariado.html#cb3-7" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Porcentaje =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb3-8"><a href="análisis-bivariado.html#cb3-8" tabindex="-1"></a>  <span class="fu">filter</span>(Valor <span class="sc">==</span> <span class="st">&quot;Padece&quot;</span>)</span>
+<span id="cb3-9"><a href="análisis-bivariado.html#cb3-9" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="análisis-bivariado.html#cb3-10" tabindex="-1"></a><span class="fu">ggplot</span>(comorb, <span class="fu">aes</span>(<span class="at">x =</span> Condicion, <span class="at">y =</span> Porcentaje, <span class="at">fill =</span> Diabetes_Label)) <span class="sc">+</span></span>
+<span id="cb3-11"><a href="análisis-bivariado.html#cb3-11" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">&quot;identity&quot;</span>, <span class="at">position =</span> <span class="fu">position_dodge</span>(), <span class="at">color =</span> <span class="st">&quot;black&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb3-12"><a href="análisis-bivariado.html#cb3-12" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">&quot;%.1f%%&quot;</span>, Porcentaje)), <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.9</span>), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb3-13"><a href="análisis-bivariado.html#cb3-13" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;#2ECC71&quot;</span>, <span class="st">&quot;#E74C3C&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb3-14"><a href="análisis-bivariado.html#cb3-14" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Prevalencia de Comorbilidades en Pacientes Sanos vs Diabéticos&quot;</span>, </span>
+<span id="cb3-15"><a href="análisis-bivariado.html#cb3-15" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Porcentaje de Pacientes&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;Diagnóstico&quot;</span>) <span class="sc">+</span></span>
+<span id="cb3-16"><a href="análisis-bivariado.html#cb3-16" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="eda_diabetes_book_files/figure-html/bi_cat_comorbilidades-1.png" alt="" width="672" /></p>
+<p><strong>Interpretación Bivariada (Comorbilidades):</strong>
+La interdependencia metabólica y cardiovascular es absoluta en el dataset.
+* <strong>Hipertensión (PA_alta):</strong> Afecta al 75.2% de los pacientes diabéticos, en contraste con el 38.4% de los no diabéticos.
+* <strong>Hipercolesterolemia (col_alto):</strong> El 67% de la población diabética presenta colesterol alto, frente al 38.9% del grupo de control.
+* <strong>Enfermedad Cardíaca (EnfCardi):</strong> La incidencia de infartos o afecciones coronarias se triplica en el grupo diabético (22.4% frente a 7.5%).</p>
+</div>
+<div id="relación-con-factores-sociodemográficos" class="section level2 hasAnchor" number="4.3">
+<h2><span class="header-section-number">4.3</span> Relación con Factores Sociodemográficos<a href="análisis-bivariado.html#relaci%C3%B3n-con-factores-sociodemogr%C3%A1ficos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="análisis-bivariado.html#cb4-1" tabindex="-1"></a>socio <span class="ot">&lt;-</span> datos <span class="sc">%&gt;%</span></span>
+<span id="cb4-2"><a href="análisis-bivariado.html#cb4-2" tabindex="-1"></a>  <span class="fu">group_by</span>(Diabetes_Label, Educacion) <span class="sc">%&gt;%</span></span>
+<span id="cb4-3"><a href="análisis-bivariado.html#cb4-3" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">&#39;drop&#39;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb4-4"><a href="análisis-bivariado.html#cb4-4" tabindex="-1"></a>  <span class="fu">group_by</span>(Diabetes_Label) <span class="sc">%&gt;%</span></span>
+<span id="cb4-5"><a href="análisis-bivariado.html#cb4-5" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Porcentaje =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>)</span>
+<span id="cb4-6"><a href="análisis-bivariado.html#cb4-6" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="análisis-bivariado.html#cb4-7" tabindex="-1"></a><span class="fu">ggplot</span>(socio, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(Educacion), <span class="at">y =</span> Porcentaje, <span class="at">color =</span> Diabetes_Label, <span class="at">group =</span> Diabetes_Label)) <span class="sc">+</span></span>
+<span id="cb4-8"><a href="análisis-bivariado.html#cb4-8" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="análisis-bivariado.html#cb4-9" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb4-10"><a href="análisis-bivariado.html#cb4-10" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;#2ECC71&quot;</span>, <span class="st">&quot;#E74C3C&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb4-11"><a href="análisis-bivariado.html#cb4-11" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Distribución del Nivel Educativo según Diagnóstico&quot;</span>,</span>
+<span id="cb4-12"><a href="análisis-bivariado.html#cb4-12" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Nivel Educativo (1 = Sin educación, 6 = Universidad)&quot;</span>, </span>
+<span id="cb4-13"><a href="análisis-bivariado.html#cb4-13" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Porcentaje de la Población&quot;</span>) <span class="sc">+</span></span>
+<span id="cb4-14"><a href="análisis-bivariado.html#cb4-14" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<pre><code>## Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+## ℹ Please use `linewidth` instead.
+## This warning is displayed once per session.
+## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+## generated.</code></pre>
+<p><img src="eda_diabetes_book_files/figure-html/bi_cat_socio-1.png" alt="" width="672" /></p>
+<p><strong>Interpretación Bivariada (Sociodemográfica):</strong>
+El gráfico de líneas revela una discrepancia estructural en la composición sociodemográfica de ambos grupos. En los niveles educativos más bajos (1 al 4), la curva de los pacientes con diabetes se sitúa por encima de la de los pacientes sanos. Sin embargo, en los niveles educativos superiores (5 y 6), la tendencia se invierte abruptamente. El 42.5% de los pacientes sin diabetes tiene título universitario (Nivel 6), frente a solo un 24.3% de los pacientes diabéticos.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="análisis-univariado.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="conclusiones-del-eda.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["eda_diabetes_book.pdf", "eda_diabetes_book.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

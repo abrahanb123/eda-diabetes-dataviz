@@ -1,0 +1,13 @@
+introducción-y-propósito
+inspección-inicial-de-los-datos
+primeras-y-últimas-observaciones-head-y-tail
+estructura-interna-glimpse
+resumen-estadístico-y-detección-de-valores-nulos-summary-y-is.na
+análisis-univariado
+variables-numéricas-distribución-y-tendencia-central
+variables-categóricas-comorbilidades-y-estilo-de-vida
+análisis-bivariado
+relación-con-variables-numéricas
+relación-con-comorbilidades-y-estilo-de-vida
+relación-con-factores-sociodemográficos
+conclusiones-del-eda

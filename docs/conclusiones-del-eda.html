@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Capítulo 5 Conclusiones del EDA | Análisis Exploratorio de Datos: Indicadores de Salud y Diabetes</title>
+  <meta name="description" content="Análisis Exploratorio de Datos y Visualización enfocada en indicadores de salud y diabetes (BRFSS 2015)." />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Capítulo 5 Conclusiones del EDA | Análisis Exploratorio de Datos: Indicadores de Salud y Diabetes" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Análisis Exploratorio de Datos y Visualización enfocada en indicadores de salud y diabetes (BRFSS 2015)." />
+  <meta name="github-repo" content="tu-usuario/eda-diabetes-dataviz" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Capítulo 5 Conclusiones del EDA | Análisis Exploratorio de Datos: Indicadores de Salud y Diabetes" />
+  
+  <meta name="twitter:description" content="Análisis Exploratorio de Datos y Visualización enfocada en indicadores de salud y diabetes (BRFSS 2015)." />
+  
+
+<meta name="author" content="Proyecto de Visualización de Datos" />
+
+
+<meta name="date" content="2026-08-28" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="análisis-bivariado.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Introducción y Propósito</a></li>
+<li class="chapter" data-level="2" data-path="inspección-inicial-de-los-datos.html"><a href="inspección-inicial-de-los-datos.html"><i class="fa fa-check"></i><b>2</b> Inspección Inicial de los Datos</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="inspección-inicial-de-los-datos.html"><a href="inspección-inicial-de-los-datos.html#primeras-y-%C3%BAltimas-observaciones-head-y-tail"><i class="fa fa-check"></i><b>2.1</b> Primeras y últimas observaciones (<code>head</code> y <code>tail</code>)</a></li>
+<li class="chapter" data-level="2.2" data-path="inspección-inicial-de-los-datos.html"><a href="inspección-inicial-de-los-datos.html#estructura-interna-glimpse"><i class="fa fa-check"></i><b>2.2</b> Estructura interna (<code>glimpse</code>)</a></li>
+<li class="chapter" data-level="2.3" data-path="inspección-inicial-de-los-datos.html"><a href="inspección-inicial-de-los-datos.html#resumen-estad%C3%ADstico-y-detecci%C3%B3n-de-valores-nulos-summary-y-is.na"><i class="fa fa-check"></i><b>2.3</b> Resumen estadístico y detección de valores nulos (<code>summary</code> y <code>is.na</code>)</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="análisis-univariado.html"><a href="análisis-univariado.html"><i class="fa fa-check"></i><b>3</b> Análisis Univariado</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="análisis-univariado.html"><a href="análisis-univariado.html#variables-num%C3%A9ricas-distribuci%C3%B3n-y-tendencia-central"><i class="fa fa-check"></i><b>3.1</b> Variables Numéricas: Distribución y Tendencia Central</a></li>
+<li class="chapter" data-level="3.2" data-path="análisis-univariado.html"><a href="análisis-univariado.html#variables-categ%C3%B3ricas-comorbilidades-y-estilo-de-vida"><i class="fa fa-check"></i><b>3.2</b> Variables Categóricas: Comorbilidades y Estilo de Vida</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="análisis-bivariado.html"><a href="análisis-bivariado.html"><i class="fa fa-check"></i><b>4</b> Análisis Bivariado</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="análisis-bivariado.html"><a href="análisis-bivariado.html#relaci%C3%B3n-con-variables-num%C3%A9ricas"><i class="fa fa-check"></i><b>4.1</b> Relación con Variables Numéricas</a></li>
+<li class="chapter" data-level="4.2" data-path="análisis-bivariado.html"><a href="análisis-bivariado.html#relaci%C3%B3n-con-comorbilidades-y-estilo-de-vida"><i class="fa fa-check"></i><b>4.2</b> Relación con Comorbilidades y Estilo de Vida</a></li>
+<li class="chapter" data-level="4.3" data-path="análisis-bivariado.html"><a href="análisis-bivariado.html#relaci%C3%B3n-con-factores-sociodemogr%C3%A1ficos"><i class="fa fa-check"></i><b>4.3</b> Relación con Factores Sociodemográficos</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="conclusiones-del-eda.html"><a href="conclusiones-del-eda.html"><i class="fa fa-check"></i><b>5</b> Conclusiones del EDA</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Análisis Exploratorio de Datos: Indicadores de Salud y Diabetes</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="conclusiones-del-eda" class="section level1 hasAnchor" number="5">
+<h1><span class="header-section-number">Capítulo 5</span> Conclusiones del EDA<a href="conclusiones-del-eda.html#conclusiones-del-eda" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>A partir de la exploración exhaustiva de los datos, se extraen las siguientes conclusiones específicas para el conjunto de salud BRFSS 2015:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Perfil Biométrico:</strong> La obesidad y el sobrepeso (medidos por el IMC) son el principal diferenciador continuo entre la población sana y la diabética. El promedio de IMC &gt; 31 en diabéticos subraya la adiposidad como rasgo central.</li>
+<li><strong>Carga de Enfermedad Cardiovascular:</strong> La diabetes en este conjunto de datos no se presenta de forma aislada. La coexistencia clínica con hipertensión arterial (&gt;75%) y colesterol alto (&gt;67%) es la norma, no la excepción. Adicionalmente, el riesgo materializado de enfermedades cardíacas se triplica.</li>
+<li><strong>Deterioro de la Calidad de Vida:</strong> La métrica de <code>SaludF</code> confirma que la patología impacta severamente la funcionalidad diaria, duplicando la cantidad de días de incapacidad física percibida respecto a los pacientes sanos.</li>
+<li><strong>Determinantes Sociales:</strong> Variables ordinales como el nivel educativo demuestran que la diabetes en esta muestra tiene una mayor penetración en segmentos poblacionales con menor escolaridad, sugiriendo que las intervenciones de salud pública deben considerar el estrato socioeconómico y educativo.</li>
+</ol>
+
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="análisis-bivariado.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": true,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["eda_diabetes_book.pdf", "eda_diabetes_book.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>
